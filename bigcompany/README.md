@@ -25,38 +25,11 @@ Id,firstName,lastName,salary,managerId
 
 ## Assumptions
 
-1. **Direct subordinates only** — salary policy is checked against immediate reports, not the entire subtree
-2. **Managers with no subordinates** are not evaluated for salary policy
-3. **Reporting line counting** — "managers between employee and CEO" means all managers in the chain above the employee, excluding the CEO and the employee themselves
-   - Example: `CEO -> A -> B -> C -> D -> E` — E has 4 managers (A, B, C, D) — exactly at limit, NOT flagged
-   - Example: `CEO -> A -> B -> C -> D -> E -> F` — F has 5 managers — flagged with excess=1
-4. **Salary is an integer** (no decimals in CSV)
-5. **Employee IDs are unique** integers
-6. **One CEO exists** (employee with no managerId)
+1. Direct subordinates only — salary policy is checked against immediate reports, not the entire subtree
+2.Salary is an integer (no decimals in CSV)
+3.Employee IDs are unique integers
+4.One CEO exists(employee with no managerId)
 
-## Project Structure
-
-```
-src/
-├── main/java/com/bigcompany/
-│   ├── Main.java                      # Entry point
-│   ├── model/
-│   │   ├── Employee.java              # Employee entity
-│   │   ├── AnalysisResult.java        # Holds all results
-│   │   ├── SalaryViolation.java       # Salary policy violation
-│   │   └── ReportingLineViolation.java# Reporting line violation
-│   ├── reader/
-│   │   └── EmployeeCsvReader.java     # CSV file parser
-│   ├── service/
-│   │   └── OrgAnalysisService.java    # Core analysis logic
-│   └── reporter/
-│       └── ConsoleReporter.java       # Console output
-└── test/java/com/bigcompany/
-    ├── service/
-    │   └── OrgAnalysisServiceTest.java # 13 unit tests
-    └── reader/
-        └── EmployeeCsvReaderTest.java  # 7 unit tests
-```
 
 ## Build and Run
 
@@ -85,28 +58,21 @@ java -jar target/org-analyzer-1.0.0.jar src/main/resources/employees.csv
 Reading employee data from: employees.csv
 Loaded 10 employees.
 
-========================================
+
   MANAGERS EARNING LESS THAN REQUIRED
-========================================
   Joe Doe                        | Salary:   60,000 | Should earn 3000 more
 
-========================================
+
   MANAGERS EARNING MORE THAN ALLOWED
-========================================
+
   None found.
 
-========================================
-  EMPLOYEES WITH TOO LONG REPORTING LINE
-========================================
-  Extra Deep                     | Managers above: 5 | 1 too many
 
-========================================
-               SUMMARY
-========================================
+
   Managers underpaid:        1
   Managers overpaid:         0
   Long reporting lines:      1
-========================================
+
 ```
 
 ## Design Decisions

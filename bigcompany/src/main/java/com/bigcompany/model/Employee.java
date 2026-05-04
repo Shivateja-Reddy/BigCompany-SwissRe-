@@ -1,11 +1,10 @@
+
+
 package com.bigcompany.model;
 
 /**
  * Represents an employee in the organization.
- * CEO is identified by having no managerId (null).
- *
- * Assumption: Employee IDs are integers, salaries are integers.
- * Assumption: Each employee has a unique ID.
+ * CEO has no managerId (null).
  */
 public class Employee {
 
@@ -54,9 +53,7 @@ public class Employee {
 
     @Override
     public String toString() {
-        return "Employee{id=" + id
-                + ", name='" + getFullName() + "'"
-                + ", salary=" + salary
-                + ", managerId=" + managerId + "}";
+        return "Employee{id=" + id + ", name='" + getFullName()
+                + "', salary=" + salary + ", managerId=" + managerId + "}";
     }
 }

@@ -31,9 +31,9 @@ class OrgAnalysisServiceTest {
         service = new OrgAnalysisService();
     }
 
-    // ══════════════════════════════════════════
+
     // SALARY POLICY TESTS
-    // ══════════════════════════════════════════
+
 
     @Test
     @DisplayName("Manager earning exactly 20% more than avg subordinates - compliant")
@@ -170,9 +170,7 @@ class OrgAnalysisServiceTest {
                 result.getUnderpaidManagers().get(0).getDifference(), 0.01);
     }
 
-    // ══════════════════════════════════════════
     // REPORTING LINE TESTS
-    // ══════════════════════════════════════════
 
     @Test
     @DisplayName("Employee with exactly 4 managers - compliant")
